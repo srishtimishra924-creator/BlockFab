@@ -1,0 +1,40 @@
+import React from "react";
+
+function App() {
+  return (
+    <div
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        background: "#efffe4",
+        fontFamily: "Arial, sans-serif",
+      }}
+    >
+      <div
+        style={{
+          textAlign: "center",
+          padding: "50px",
+          background: "white",
+          borderRadius: "20px",
+          boxShadow: "0 10px 40px rgba(0,0,0,0.1)",
+        }}
+      >
+        <h1 style={{ color: "#12372a" }}>
+          BlockFab
+        </h1>
+
+        <h2 style={{ color: "#2d6a4f" }}>
+          React is Working ✅
+        </h2>
+
+        <p>
+          Vite + React frontend is running successfully.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export default App;

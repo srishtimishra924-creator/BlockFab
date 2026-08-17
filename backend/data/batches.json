@@ -1,0 +1,221 @@
+[
+  {
+    "id": "BF-001",
+    "waferId": "WF-2026-001",
+    "product": "3nm Logic Wafer",
+    "technology": "3nm FinFET",
+    "customer": "TSMC Demo Customer",
+    "location": "Taiwan Fab",
+    "status": "Completed",
+    "yield": 96.8,
+    "events": [
+      {
+        "type": "Wafer Created",
+        "description": "Initial wafer batch registered.",
+        "timestamp": "2026-08-17T13:12:28.211Z",
+        "hash": "0x08c2854a770ae68d36eed3065af4ac6f64c481def3d411404d10b3a5daf31193"
+      },
+      {
+        "type": "Lithography",
+        "description": "Advanced lithography process completed.",
+        "timestamp": "2026-08-17T13:12:28.211Z",
+        "hash": "0xe397ca0f6ab9b11efbb0fa3e799131560a7653aa8f3db9d3e0a74646f16b11c3"
+      },
+      {
+        "type": "Inspection",
+        "description": "Final wafer inspection completed.",
+        "timestamp": "2026-08-17T13:12:28.211Z",
+        "hash": "0xc494c17092833c7bed223fe212c1df0062581a5abe0efd116c68af1616f71fad"
+      }
+    ]
+  },
+  {
+    "id": "BF-002",
+    "waferId": "WF-2026-002",
+    "product": "5nm Logic Wafer",
+    "technology": "5nm FinFET",
+    "customer": "Semiconductor Client",
+    "location": "Fab 18",
+    "status": "In Production",
+    "yield": 94.2,
+    "events": [
+      {
+        "type": "Wafer Created",
+        "description": "Production wafer registered.",
+        "timestamp": "2026-08-17T13:12:28.211Z",
+        "hash": "0x5f1b43b73c4cf6fdbe07c50aec65eb2649d2615ea877a0b675acc6a8afd9a04d"
+      },
+      {
+        "type": "Deposition",
+        "description": "Thin film deposition process started.",
+        "timestamp": "2026-08-17T13:12:28.211Z",
+        "hash": "0x39a7e5cd097bb662a1b161a873dcd6d2cdf390abeb88b3c6ae0122a94784842b"
+      }
+    ]
+  },
+  {
+    "id": "BF-003",
+    "waferId": "WF-2026-003",
+    "product": "7nm SoC Wafer",
+    "technology": "7nm FinFET",
+    "customer": "Global Semiconductor Client",
+    "location": "Fab 12",
+    "status": "Completed",
+    "yield": 97.4,
+    "events": [
+      {
+        "type": "Wafer Created",
+        "description": "SoC wafer batch created.",
+        "timestamp": "2026-08-17T13:12:28.211Z",
+        "hash": "0xa58d50f11b85d61113aa32f5c62544b15e639ec9728a5537bee73352a0948be6"
+      },
+      {
+        "type": "Inspection",
+        "description": "Quality inspection passed.",
+        "timestamp": "2026-08-17T13:12:28.212Z",
+        "hash": "0x4a9065aad348f0f932459277c97b9d0e753939ad4314f098f6324cb3dff5b58a"
+      }
+    ]
+  },
+  {
+    "id": "BF-1786981301709",
+    "waferId": "WF-CHAIN-001",
+    "product": "3nm AI Accelerator Wafer",
+    "technology": "3nm FinFET",
+    "customer": "BlockFab Final",
+    "location": "Fab-01",
+    "status": "Registered",
+    "yield": 0,
+    "createdAt": "2026-08-17T15:41:41.709Z",
+    "blockchain": {
+      "deployed": true,
+      "contractAddress": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "transactionHash": "0x912182de2e8ce36b7df6568d4f62f3f64f2b6574d6a4bd73cfb2b188255b1c38",
+      "blockNumber": 3
+    },
+    "events": [
+      {
+        "type": "Wafer Created",
+        "description": "Wafer batch registered on Solidity blockchain.",
+        "timestamp": "2026-08-17T15:41:41.709Z",
+        "hash": "0x817d5c5c25f61b37114e769cc4e4fee03e54b6afe85a0f83ff20dcfcf031850e",
+        "transactionHash": "0x912182de2e8ce36b7df6568d4f62f3f64f2b6574d6a4bd73cfb2b188255b1c38",
+        "blockNumber": 3,
+        "onChain": true
+      }
+    ]
+  },
+  {
+    "id": "BF-1786981428323",
+    "waferId": "WF-CHAIN-002",
+    "product": "3nm AI Accelerator Wafer",
+    "technology": " 3nm FinFET",
+    "customer": "BlockFab Final",
+    "location": "Fab-01",
+    "status": "Registered",
+    "yield": 0,
+    "createdAt": "2026-08-17T15:43:48.322Z",
+    "blockchain": {
+      "deployed": true,
+      "contractAddress": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "transactionHash": "0xf6581abfdd3a8514284f3d24738bf49a04f9474188cdd0411c2e5873a57adf9d",
+      "blockNumber": 8
+    },
+    "events": [
+      {
+        "type": "Wafer Created",
+        "description": "Wafer batch registered on Solidity blockchain.",
+        "timestamp": "2026-08-17T15:43:48.322Z",
+        "hash": "0xc043b5a1802c7ab4d6e715abf690dae38e4982724a40fcff9dd3b3c0720d0fff",
+        "transactionHash": "0xf6581abfdd3a8514284f3d24738bf49a04f9474188cdd0411c2e5873a57adf9d",
+        "blockNumber": 8,
+        "onChain": true
+      }
+    ]
+  },
+  {
+    "id": "BF-1786982294518",
+    "waferId": "WF-FINAL-101",
+    "product": "3nm AI Accelerator Wafer",
+    "technology": "3nm FinFET",
+    "customer": "BlockFab Semiconductor",
+    "location": "Fab-01",
+    "status": "In Production",
+    "yield": 0,
+    "createdAt": "2026-08-17T15:58:14.518Z",
+    "blockchain": {
+      "deployed": true,
+      "contractAddress": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "transactionHash": "0xfb4bccb5aad486402e1a82b08742f502411c4cc324f65f534d381b4e129bb198",
+      "blockNumber": 16
+    },
+    "events": [
+      {
+        "type": "Wafer Created",
+        "description": "Wafer batch registered on Solidity blockchain.",
+        "timestamp": "2026-08-17T15:58:14.518Z",
+        "hash": "0x2d93a248f9f4d053ce6de72eb941583c07d2dffe0d4a8e4c10e57e6d2c5d46ba",
+        "transactionHash": "0xfb4bccb5aad486402e1a82b08742f502411c4cc324f65f534d381b4e129bb198",
+        "blockNumber": 16,
+        "onChain": true
+      },
+      {
+        "type": "Lithography",
+        "description": "Advanced lithography process completed successfully on blockchain.",
+        "timestamp": "2026-08-17T15:58:32.131Z",
+        "hash": "0x14d53dfa4c69b859068c6669f18d841016166664017495813128003bfe464c6d",
+        "previousHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "transactionHash": "0x356417ff89224b4ff25364907af0d928deb27df6127cdc5d04367a2317d8192b",
+        "blockNumber": 17,
+        "contractAddress": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "onChain": true
+      }
+    ]
+  },
+  {
+    "id": "BF-1786982987642",
+    "waferId": "WF-FINAL-2026-002",
+    "product": "3nm AI Processor Wafer",
+    "technology": "3nm FinFET",
+    "customer": "BlockFab Final Demo",
+    "location": "Fab-01",
+    "status": "In Production",
+    "yield": 0,
+    "createdAt": "2026-08-17T16:09:47.642Z",
+    "contractAddress": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "blockchain": {
+      "registered": true,
+      "transactionHash": "0x9a6f74fe1d20aaa32c91e0d6123a84e4b1eb6805cbae54455271feef282c891d",
+      "blockNumber": 18,
+      "contractAddress": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+    },
+    "events": [
+      {
+        "type": "Wafer Created",
+        "description": "Wafer batch registered on BlockFab Solidity blockchain.",
+        "timestamp": "2026-08-17T16:09:47.642Z",
+        "hash": "0xfef0d969353a9a46d5ce7433370380230916c47afb74829c2752130390393845",
+        "eventHash": "0xfef0d969353a9a46d5ce7433370380230916c47afb74829c2752130390393845",
+        "previousHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "transactionHash": "0x009df8ca111469376323ece66fbfc4cfec9981b55fed2fdb581551da48ae6ce4",
+        "blockNumber": 19,
+        "contractAddress": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "recordedBy": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "onChain": true
+      },
+      {
+        "type": "Lithography",
+        "description": "3nm lithography process completed successfully.",
+        "timestamp": "2026-08-17T16:10:12.546Z",
+        "hash": "0xc1a2596b31406bac953ad8cf1b658bb10cd7334490d23fa2998c51aab21f2084",
+        "eventHash": "0xc1a2596b31406bac953ad8cf1b658bb10cd7334490d23fa2998c51aab21f2084",
+        "previousHash": "0xfef0d969353a9a46d5ce7433370380230916c47afb74829c2752130390393845",
+        "transactionHash": "0xe24f390d2500eab5ed74d8c98fb6659ed0b246864854053719952227cb623531",
+        "blockNumber": 20,
+        "contractAddress": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "recordedBy": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "onChain": true
+      }
+    ]
+  }
+]

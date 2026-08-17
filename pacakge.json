@@ -1,0 +1,2013 @@
+import React, { useEffect, useState } from "react";
+
+import {
+  LayoutDashboard,
+  Database,
+  Factory,
+  ShieldCheck,
+  Blocks,
+  Activity,
+  Cpu,
+  CheckCircle2,
+  Clock3,
+  Menu,
+  X,
+  Plus,
+  Search,
+  ArrowUpRight,
+  RefreshCw,
+  AlertCircle,
+  TrendingUp
+} from "lucide-react";
+
+import "./style.css";
+
+const API_URL = "http://localhost:5000";
+
+function App() {
+  const [page, setPage] = useState("dashboard");
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const [batches, setBatches] = useState([]);
+  const [dashboard, setDashboard] = useState(null);
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  /* ================================
+     LOAD BACKEND DATA
+  ================================= */
+
+  const loadData = async () => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const [batchesResponse, dashboardResponse] =
+        await Promise.all([
+          fetch(`${API_URL}/api/batches`),
+          fetch(`${API_URL}/api/dashboard`)
+        ]);
+
+      if (!batchesResponse.ok || !dashboardResponse.ok) {
+        throw new Error("Unable to connect to BlockFab backend.");
+      }
+
+      const batchesData = await batchesResponse.json();
+      const dashboardData = await dashboardResponse.json();
+
+      setBatches(batchesData);
+      setDashboard(dashboardData);
+    } catch (err) {
+      console.error(err);
+      setError(
+        "Unable to connect to BlockFab backend. Make sure server.js is running on port 5000."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  /* ================================
+     NAVIGATION
+  ================================= */
+
+  const navigate = (target) => {
+    setPage(target);
+    setMenuOpen(false);
+  };
+
+  /* ================================
+     LOADING
+  ================================= */
+
+  if (loading) {
+    return (
+      <div className="app-loading">
+        <Blocks size={42} />
+
+        <h2>Connecting to BlockFab...</h2>
+
+        <p>
+          Loading semiconductor manufacturing data
+          from backend.
+        </p>
+      </div>
+    );
+  }
+
+  /* ================================
+     ERROR
+  ================================= */
+
+  if (error) {
+    return (
+      <div className="app-loading">
+
+        <AlertCircle size={45} />
+
+        <h2>Backend Connection Failed</h2>
+
+        <p>{error}</p>
+
+        <button
+          className="primary"
+          onClick={loadData}
+        >
+          <RefreshCw size={17} />
+          Retry Connection
+        </button>
+
+      </div>
+    );
+  }
+
+  return (
+    <div className="app">
+
+      {/* =================================
+          SIDEBAR
+      ================================= */}
+
+      <aside
+        className={
+          menuOpen
+            ? "sidebar open"
+            : "sidebar"
+        }
+      >
+
+        <div className="brand">
+
+          <div className="brand-icon">
+            <Blocks size={24} />
+          </div>
+
+          <div>
+            <h2>BlockFab</h2>
+
+            <span>
+              Semiconductor Ledger
+            </span>
+          </div>
+
+        </div>
+
+        <nav>
+
+          <NavItem
+            icon={<LayoutDashboard size={19} />}
+            text="Dashboard"
+            active={page === "dashboard"}
+            onClick={() =>
+              navigate("dashboard")
+            }
+          />
+
+          <NavItem
+            icon={<Database size={19} />}
+            text="Wafer Batches"
+            active={page === "batches"}
+            onClick={() =>
+              navigate("batches")
+            }
+          />
+
+          <NavItem
+            icon={<Factory size={19} />}
+            text="Manufacturing"
+            active={page === "manufacturing"}
+            onClick={() =>
+              navigate("manufacturing")
+            }
+          />
+
+          <NavItem
+            icon={<ShieldCheck size={19} />}
+            text="Quality Control"
+            active={page === "quality"}
+            onClick={() =>
+              navigate("quality")
+            }
+          />
+
+          <NavItem
+            icon={<Blocks size={19} />}
+            text="Blockchain Ledger"
+            active={page === "ledger"}
+            onClick={() =>
+              navigate("ledger")
+            }
+          />
+
+          <NavItem
+            icon={<Search size={19} />}
+            text="Verify Record"
+            active={page === "verify"}
+            onClick={() =>
+              navigate("verify")
+            }
+          />
+
+        </nav>
+
+        <div className="network-card">
+
+          <span className="online"></span>
+
+          <div>
+            <strong>
+              Network Online
+            </strong>
+
+            <small>
+              Local EVM Network
+            </small>
+          </div>
+
+        </div>
+
+      </aside>
+
+      {/* =================================
+          MAIN
+      ================================= */}
+
+      <main className="main">
+
+        <header className="topbar">
+
+          <button
+            className="menu-button"
+            onClick={() =>
+              setMenuOpen(!menuOpen)
+            }
+          >
+            {menuOpen
+              ? <X />
+              : <Menu />
+            }
+          </button>
+
+          <div>
+
+            <h1>
+              {getTitle(page)}
+            </h1>
+
+            <p>
+              Blockchain-enabled
+              semiconductor manufacturing
+            </p>
+
+          </div>
+
+          <div className="connection">
+
+            <span></span>
+
+            Backend Connected
+
+          </div>
+
+        </header>
+
+        <section className="content">
+
+          {page === "dashboard" && (
+            <Dashboard
+              batches={batches}
+              dashboard={dashboard}
+              navigate={navigate}
+            />
+          )}
+
+          {page === "batches" && (
+            <Batches
+              batches={batches}
+              refreshData={loadData}
+            />
+          )}
+
+          {page === "manufacturing" && (
+            <Manufacturing
+              batches={batches}
+              refreshData={loadData}
+            />
+          )}
+
+          {page === "quality" && (
+            <Quality
+              batches={batches}
+              refreshData={loadData}
+            />
+          )}
+
+          {page === "ledger" && (
+            <Ledger
+              batches={batches}
+            />
+          )}
+
+          {page === "verify" && (
+            <Verify />
+          )}
+
+        </section>
+
+      </main>
+
+    </div>
+  );
+}
+
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+function NavItem({
+  icon,
+  text,
+  active,
+  onClick
+}) {
+
+  return (
+    <button
+      className={
+        active
+          ? "nav-item active"
+          : "nav-item"
+      }
+      onClick={onClick}
+    >
+
+      {icon}
+
+      <span>
+        {text}
+      </span>
+
+    </button>
+  );
+}
+
+
+/* ==========================================
+   PAGE TITLES
+========================================== */
+
+function getTitle(page) {
+
+  const titles = {
+
+    dashboard:
+      "Operations Dashboard",
+
+    batches:
+      "Wafer Batches",
+
+    manufacturing:
+      "Manufacturing Events",
+
+    quality:
+      "Quality Control",
+
+    ledger:
+      "Blockchain Ledger",
+
+    verify:
+      "Record Verification"
+
+  };
+
+  return titles[page];
+}
+
+
+/* ==========================================
+   DASHBOARD
+========================================== */
+
+function Dashboard({
+  batches,
+  dashboard,
+  navigate
+}) {
+
+  return (
+    <>
+
+      <div className="hero">
+
+        <div className="hero-text">
+
+          <span className="eyebrow">
+            BLOCKCHAIN ENABLED FAB
+          </span>
+
+          <h2>
+
+            Manufacturing data
+
+            <br />
+
+            <span>
+              you can trust.
+            </span>
+
+          </h2>
+
+          <p>
+
+            Track semiconductor wafer batches,
+            manufacturing events and quality
+            records using tamper-evident
+            blockchain technology.
+
+          </p>
+
+          <button
+            className="primary"
+            onClick={() =>
+              navigate("batches")
+            }
+          >
+
+            Explore Wafer Batches
+
+            <ArrowUpRight size={17} />
+
+          </button>
+
+        </div>
+
+        <div className="chip-visual">
+
+          <div className="chip-core">
+
+            <Cpu size={60} />
+
+            <strong>
+              5nm
+            </strong>
+
+          </div>
+
+          <div className="block block1">
+            BLOCK
+          </div>
+
+          <div className="block block2">
+            BLOCK
+          </div>
+
+          <div className="block block3">
+            BLOCK
+          </div>
+
+        </div>
+
+      </div>
+
+
+      {/* STATS */}
+
+      <div className="stats">
+
+        <Stat
+          icon={<Database />}
+          title="Total Batches"
+          value={
+            dashboard
+              ? dashboard.totalBatches
+              : 0
+          }
+          text="Registered wafers"
+        />
+
+        <Stat
+          icon={<Activity />}
+          title="Active Production"
+          value={
+            dashboard
+              ? dashboard.activeBatches
+              : 0
+          }
+          text="Batches in process"
+        />
+
+        <Stat
+          icon={<CheckCircle2 />}
+          title="Average Yield"
+          value={
+            dashboard
+              ? `${dashboard.averageYield}%`
+              : "0%"
+          }
+          text="Current production"
+        />
+
+        <Stat
+          icon={<Blocks />}
+          title="Ledger Records"
+          value={
+            dashboard
+              ? dashboard.blockchainRecords
+              : 0
+          }
+          text="Verified events"
+        />
+
+      </div>
+
+
+      {/* RECENT BATCHES */}
+
+      <div className="section-title">
+
+        <div>
+
+          <h3>
+            Recent Wafer Batches
+          </h3>
+
+          <p>
+            Latest manufacturing activity
+          </p>
+
+        </div>
+
+        <button
+          className="view-button"
+          onClick={() =>
+            navigate("batches")
+          }
+        >
+          View all
+        </button>
+
+      </div>
+
+      <BatchTable
+        batches={batches}
+      />
+
+    </>
+  );
+}
+
+
+/* ==========================================
+   STAT CARD
+========================================== */
+
+function Stat({
+  icon,
+  title,
+  value,
+  text
+}) {
+
+  return (
+    <div className="stat-card">
+
+      <div className="stat-icon">
+        {icon}
+      </div>
+
+      <div>
+
+        <span>
+          {title}
+        </span>
+
+        <strong>
+          {value}
+        </strong>
+
+        <small>
+          {text}
+        </small>
+
+      </div>
+
+    </div>
+  );
+}
+
+
+/* ==========================================
+   BATCHES
+========================================== */
+
+function Batches({
+  batches,
+  refreshData
+}) {
+
+  const [showForm, setShowForm] =
+    useState(false);
+
+  const [waferId, setWaferId] =
+    useState("");
+
+  const [product, setProduct] =
+    useState("");
+
+  const [technology, setTechnology] =
+    useState("");
+
+  const [customer, setCustomer] =
+    useState("");
+
+  const [message, setMessage] =
+    useState("");
+
+  const [submitting, setSubmitting] =
+    useState(false);
+
+
+  async function registerBatch(e) {
+
+    e.preventDefault();
+
+    if (
+      !waferId ||
+      !product ||
+      !technology
+    ) {
+
+      setMessage(
+        "Please fill all required fields."
+      );
+
+      return;
+    }
+
+    try {
+
+      setSubmitting(true);
+      setMessage("");
+
+      const response = await fetch(
+        `${API_URL}/api/batches`,
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type":
+              "application/json"
+          },
+
+          body: JSON.stringify({
+            waferId,
+            product,
+            technology,
+            customer
+          })
+        }
+      );
+
+      const data =
+        await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.message ||
+          "Unable to register batch."
+        );
+      }
+
+      setMessage(
+        `Batch ${data.waferId} registered successfully.`
+      );
+
+      setWaferId("");
+      setProduct("");
+      setTechnology("");
+      setCustomer("");
+
+      setShowForm(false);
+
+      await refreshData();
+
+    } catch (error) {
+
+      console.error(error);
+
+      setMessage(
+        error.message ||
+        "Unable to register batch."
+      );
+
+    } finally {
+
+      setSubmitting(false);
+
+    }
+  }
+
+
+  return (
+    <>
+
+      <div className="page-heading">
+
+        <div>
+
+          <h2>
+            Wafer Batch Registry
+          </h2>
+
+          <p>
+            Digital identity for every
+            semiconductor wafer.
+          </p>
+
+        </div>
+
+        <button
+          className="primary"
+          onClick={() =>
+            setShowForm(!showForm)
+          }
+        >
+
+          {showForm
+            ? <X size={18} />
+            : <Plus size={18} />
+          }
+
+          {showForm
+            ? "Close"
+            : "Register Batch"
+          }
+
+        </button>
+
+      </div>
+
+
+      {showForm && (
+
+        <div className="form-card batch-form">
+
+          <div className="card-heading">
+
+            <Database size={25} />
+
+            <div>
+
+              <h2>
+                Register New Wafer
+              </h2>
+
+              <p>
+                Create a digital identity
+                for a semiconductor wafer.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <form onSubmit={registerBatch}>
+
+            <label>
+
+              Wafer ID
+
+              <input
+                value={waferId}
+                onChange={(e) =>
+                  setWaferId(
+                    e.target.value
+                  )
+                }
+                placeholder="WF-2026-004"
+              />
+
+            </label>
+
+
+            <label>
+
+              Product
+
+              <input
+                value={product}
+                onChange={(e) =>
+                  setProduct(
+                    e.target.value
+                  )
+                }
+                placeholder="3nm Logic Wafer"
+              />
+
+            </label>
+
+
+            <label>
+
+              Technology
+
+              <select
+                value={technology}
+                onChange={(e) =>
+                  setTechnology(
+                    e.target.value
+                  )
+                }
+              >
+
+                <option value="">
+                  Select technology
+                </option>
+
+                <option>
+                  3nm FinFET
+                </option>
+
+                <option>
+                  5nm FinFET
+                </option>
+
+                <option>
+                  7nm FinFET
+                </option>
+
+                <option>
+                  14nm FinFET
+                </option>
+
+              </select>
+
+            </label>
+
+
+            <label>
+
+              Customer
+
+              <input
+                value={customer}
+                onChange={(e) =>
+                  setCustomer(
+                    e.target.value
+                  )
+                }
+                placeholder="Internal Demo"
+              />
+
+            </label>
+
+
+            <button
+              className="primary"
+              type="submit"
+              disabled={submitting}
+            >
+
+              <Blocks size={18} />
+
+              {submitting
+                ? "Registering..."
+                : "Register Batch"
+              }
+
+            </button>
+
+          </form>
+
+
+          {message && (
+
+            <div className="message">
+              {message}
+            </div>
+
+          )}
+
+        </div>
+
+      )}
+
+
+      <BatchTable
+        batches={batches}
+      />
+
+    </>
+  );
+}
+
+
+/* ==========================================
+   BATCH TABLE
+========================================== */
+
+function BatchTable({
+  batches
+}) {
+
+  if (!batches.length) {
+
+    return (
+
+      <div className="table-card">
+
+        <div className="empty-state">
+
+          <Database size={35} />
+
+          <h3>
+            No wafer batches found
+          </h3>
+
+          <p>
+            Register your first wafer batch
+            to begin tracking production.
+          </p>
+
+        </div>
+
+      </div>
+
+    );
+
+  }
+
+
+  return (
+
+    <div className="table-card">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>
+              Wafer ID
+            </th>
+
+            <th>
+              Product
+            </th>
+
+            <th>
+              Technology
+            </th>
+
+            <th>
+              Status
+            </th>
+
+            <th>
+              Yield
+            </th>
+
+            <th>
+              Ledger
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          {batches.map((batch) => (
+
+            <tr
+              key={batch.id}
+            >
+
+              <td>
+
+                <strong>
+                  {batch.waferId}
+                </strong>
+
+                <small>
+                  {batch.id}
+                </small>
+
+              </td>
+
+
+              <td>
+                {batch.product}
+              </td>
+
+
+              <td>
+
+                <span className="technology">
+                  {batch.technology}
+                </span>
+
+              </td>
+
+
+              <td>
+
+                <Status
+                  status={batch.status}
+                />
+
+              </td>
+
+
+              <td>
+
+                <div className="yield">
+
+                  <span>
+                    {Number(
+                      batch.yield || 0
+                    ).toFixed(1)}
+                    %
+                  </span>
+
+                  <div>
+
+                    <i
+                      style={{
+                        width: `${Math.min(
+                          Number(
+                            batch.yield || 0
+                          ),
+                          100
+                        )}%`
+                      }}
+                    ></i>
+
+                  </div>
+
+                </div>
+
+              </td>
+
+
+              <td>
+
+                <span className="verified">
+
+                  <CheckCircle2
+                    size={14}
+                  />
+
+                  {batch.events?.length || 0}
+                  {" "}
+                  Records
+
+                </span>
+
+              </td>
+
+            </tr>
+
+          ))}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  );
+}
+
+
+/* ==========================================
+   STATUS
+========================================== */
+
+function Status({
+  status
+}) {
+
+  const completed =
+    status === "Completed";
+
+  return (
+
+    <span
+      className={
+        completed
+          ? "status completed"
+          : "status production"
+      }
+    >
+
+      {completed
+        ? <CheckCircle2 size={14} />
+        : <Clock3 size={14} />
+      }
+
+      {status}
+
+    </span>
+
+  );
+}
+
+
+/* ==========================================
+   MANUFACTURING
+========================================== */
+
+function Manufacturing({
+  batches,
+  refreshData
+}) {
+
+  const [selected, setSelected] =
+    useState("");
+
+  const [stage, setStage] =
+    useState("Lithography");
+
+  const [description, setDescription] =
+    useState("");
+
+  const [message, setMessage] =
+    useState("");
+
+  const [submitting, setSubmitting] =
+    useState(false);
+
+
+  async function submit(e) {
+
+    e.preventDefault();
+
+    if (!selected) {
+
+      setMessage(
+        "Please select a wafer batch."
+      );
+
+      return;
+
+    }
+
+
+    try {
+
+      setSubmitting(true);
+      setMessage("");
+
+      const response =
+        await fetch(
+          `${API_URL}/api/batches/${selected}/events`,
+          {
+            method: "POST",
+
+            headers: {
+              "Content-Type":
+                "application/json"
+            },
+
+            body: JSON.stringify({
+              type: stage,
+              description
+            })
+          }
+        );
+
+
+      const data =
+        await response.json();
+
+
+      if (!response.ok) {
+
+        throw new Error(
+          data.message ||
+          "Unable to record event."
+        );
+
+      }
+
+
+      setMessage(
+        `Manufacturing event recorded successfully. Hash: ${data.hash}`
+      );
+
+      setDescription("");
+
+      await refreshData();
+
+    } catch (error) {
+
+      console.error(error);
+
+      setMessage(
+        error.message ||
+        "Unable to record manufacturing event."
+      );
+
+    } finally {
+
+      setSubmitting(false);
+
+    }
+
+  }
+
+
+  return (
+
+    <div className="two-column">
+
+      <div className="form-card">
+
+        <div className="card-heading">
+
+          <Factory size={25} />
+
+          <div>
+
+            <h2>
+              Record Manufacturing Event
+            </h2>
+
+            <p>
+              Create a traceable
+              manufacturing record.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <form onSubmit={submit}>
+
+          <label>
+
+            Wafer Batch
+
+            <select
+              value={selected}
+              onChange={(e) =>
+                setSelected(
+                  e.target.value
+                )
+              }
+            >
+
+              <option value="">
+                Select batch
+              </option>
+
+              {batches.map(
+                (batch) => (
+
+                  <option
+                    key={batch.id}
+                    value={batch.id}
+                  >
+
+                    {batch.waferId}
+                    {" — "}
+                    {batch.product}
+
+                  </option>
+
+                )
+              )}
+
+            </select>
+
+          </label>
+
+
+          <label>
+
+            Process Stage
+
+            <select
+              value={stage}
+              onChange={(e) =>
+                setStage(
+                  e.target.value
+                )
+              }
+            >
+
+              <option>
+                Lithography
+              </option>
+
+              <option>
+                Etching
+              </option>
+
+              <option>
+                Deposition
+              </option>
+
+              <option>
+                Ion Implantation
+              </option>
+
+              <option>
+                CMP
+              </option>
+
+              <option>
+                Inspection
+              </option>
+
+            </select>
+
+          </label>
+
+
+          <label>
+
+            Event Description
+
+            <textarea
+              value={description}
+              onChange={(e) =>
+                setDescription(
+                  e.target.value
+                )
+              }
+              placeholder="Describe manufacturing event..."
+            />
+
+          </label>
+
+
+          <button
+            className="primary"
+            type="submit"
+            disabled={submitting}
+          >
+
+            <Blocks size={18} />
+
+            {submitting
+              ? "Writing..."
+              : "Write to Ledger"
+            }
+
+          </button>
+
+        </form>
+
+
+        {message && (
+
+          <div className="message">
+
+            {message}
+
+          </div>
+
+        )}
+
+      </div>
+
+
+      <div className="info-card">
+
+        <Blocks size={40} />
+
+        <h2>
+          Immutable Manufacturing History
+        </h2>
+
+        <p>
+
+          Each manufacturing event receives
+          a cryptographic identity that can
+          be independently verified.
+
+        </p>
+
+
+        <div className="chain">
+
+          <div>
+
+            <span>
+              BLOCK #001
+            </span>
+
+            <strong>
+              Wafer Created
+            </strong>
+
+          </div>
+
+
+          <div>
+
+            <span>
+              BLOCK #002
+            </span>
+
+            <strong>
+              Manufacturing Event
+            </strong>
+
+          </div>
+
+
+          <div>
+
+            <span>
+              BLOCK #003
+            </span>
+
+            <strong>
+              Inspection
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  );
+}
+
+
+/* ==========================================
+   QUALITY CONTROL
+========================================== */
+
+function Quality({
+  batches,
+  refreshData
+}) {
+
+  const [updating, setUpdating] =
+    useState("");
+
+  async function updateYield(
+    batchId,
+    value
+  ) {
+
+    try {
+
+      setUpdating(batchId);
+
+      const response =
+        await fetch(
+          `${API_URL}/api/batches/${batchId}/yield`,
+          {
+            method: "PATCH",
+
+            headers: {
+              "Content-Type":
+                "application/json"
+            },
+
+            body: JSON.stringify({
+              yield: Number(value)
+            })
+          }
+        );
+
+
+      if (!response.ok) {
+
+        const data =
+          await response.json();
+
+        throw new Error(
+          data.message ||
+          "Unable to update yield."
+        );
+
+      }
+
+
+      await refreshData();
+
+    } catch (error) {
+
+      alert(error.message);
+
+    } finally {
+
+      setUpdating("");
+
+    }
+
+  }
+
+
+  return (
+
+    <>
+
+      <div className="page-heading">
+
+        <div>
+
+          <h2>
+            Quality Control
+          </h2>
+
+          <p>
+            Semiconductor manufacturing
+            yield monitoring.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div className="quality-grid">
+
+        {batches.map(
+          (batch) => (
+
+            <div
+              className="quality-card"
+              key={batch.id}
+            >
+
+              <div className="quality-top">
+
+                <div>
+
+                  <strong>
+                    {batch.waferId}
+                  </strong>
+
+                  <span>
+                    {batch.product}
+                  </span>
+
+                </div>
+
+                <CheckCircle2
+                  size={25}
+                />
+
+              </div>
+
+
+              <div className="quality-value">
+
+                {Number(
+                  batch.yield || 0
+                ).toFixed(1)}
+                %
+
+                <span>
+                  yield
+                </span>
+
+              </div>
+
+
+              <div className="quality-progress">
+
+                <i
+                  style={{
+                    width: `${Math.min(
+                      Number(
+                        batch.yield || 0
+                      ),
+                      100
+                    )}%`
+                  }}
+                ></i>
+
+              </div>
+
+
+              <p>
+
+                Production quality is within
+                monitoring range.
+
+              </p>
+
+
+              <label>
+
+                Update Yield
+
+                <input
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="0.1"
+                  defaultValue={
+                    batch.yield
+                  }
+                  onBlur={(e) =>
+                    updateYield(
+                      batch.id,
+                      e.target.value
+                    )
+                  }
+                />
+
+              </label>
+
+
+              {updating === batch.id && (
+
+                <small>
+                  Updating...
+                </small>
+
+              )}
+
+            </div>
+
+          )
+        )}
+
+      </div>
+
+    </>
+
+  );
+}
+
+
+/* ==========================================
+   BLOCKCHAIN LEDGER
+========================================== */
+
+function Ledger({
+  batches
+}) {
+
+  const events = [];
+
+
+  batches.forEach(
+    (batch) => {
+
+      (batch.events || []).forEach(
+        (event) => {
+
+          events.push({
+            ...event,
+            batchId: batch.id,
+            waferId: batch.waferId,
+            product: batch.product
+          });
+
+        }
+      );
+
+    }
+  );
+
+
+  return (
+
+    <>
+
+      <div className="page-heading">
+
+        <div>
+
+          <h2>
+            Blockchain Ledger
+          </h2>
+
+          <p>
+            Tamper-evident manufacturing records.
+          </p>
+
+        </div>
+
+
+        <div className="ledger-online">
+          ● Network synchronized
+        </div>
+
+      </div>
+
+
+      <div className="ledger-list">
+
+        {events.length === 0 ? (
+
+          <div className="empty-state">
+
+            <Blocks size={35} />
+
+            <h3>
+              No ledger events
+            </h3>
+
+          </div>
+
+        ) : (
+
+          events.map(
+            (event, index) => (
+
+              <div
+                className="ledger-item"
+                key={`${event.hash}-${index}`}
+              >
+
+                <div className="block-number">
+
+                  #
+                  {String(
+                    index + 1
+                  ).padStart(3, "0")}
+
+                </div>
+
+
+                <div>
+
+                  <strong>
+                    {event.type}
+                  </strong>
+
+                  <span>
+
+                    {event.waferId}
+                    {" · "}
+                    {event.product}
+
+                  </span>
+
+                  <code>
+                    {event.hash}
+                  </code>
+
+                  <small>
+                    {event.description}
+                  </small>
+
+                </div>
+
+
+                <CheckCircle2 />
+
+              </div>
+
+            )
+          )
+
+        )}
+
+      </div>
+
+    </>
+
+  );
+}
+
+
+/* ==========================================
+   VERIFY
+========================================== */
+
+function Verify() {
+
+  const [batch, setBatch] =
+    useState("");
+
+  const [hash, setHash] =
+    useState("");
+
+  const [result, setResult] =
+    useState(null);
+
+  const [loading, setLoading] =
+    useState(false);
+
+
+  async function verify() {
+
+    if (!batch.trim() || !hash.trim()) {
+
+      setResult({
+        verified: false,
+        message:
+          "Please enter Batch/Wafer ID and blockchain hash."
+      });
+
+      return;
+
+    }
+
+
+    try {
+
+      setLoading(true);
+      setResult(null);
+
+
+      const response =
+        await fetch(
+          `${API_URL}/api/verify`,
+          {
+            method: "POST",
+
+            headers: {
+              "Content-Type":
+                "application/json"
+            },
+
+            body: JSON.stringify({
+              batchId:
+                batch.trim(),
+
+              hash:
+                hash.trim()
+            })
+          }
+        );
+
+
+      const data =
+        await response.json();
+
+
+      setResult(data);
+
+    } catch (error) {
+
+      console.error(error);
+
+      setResult({
+        verified: false,
+        message:
+          "Unable to connect to verification API."
+      });
+
+    } finally {
+
+      setLoading(false);
+
+    }
+
+  }
+
+
+  return (
+
+    <div className="verify-wrapper">
+
+      <div className="verify-card">
+
+        <div className="verify-icon">
+
+          <ShieldCheck size={42} />
+
+        </div>
+
+
+        <h2>
+          Verify Manufacturing Record
+        </h2>
+
+
+        <p>
+
+          Verify whether a manufacturing
+          record exists in the blockchain ledger.
+
+        </p>
+
+
+        <label>
+
+          Batch / Wafer ID
+
+          <input
+            value={batch}
+            onChange={(e) => {
+              setBatch(e.target.value);
+              setResult(null);
+            }}
+            placeholder="WF-2026-001"
+          />
+
+        </label>
+
+
+        <label>
+
+          Blockchain Hash
+
+          <input
+            value={hash}
+            onChange={(e) => {
+              setHash(e.target.value);
+              setResult(null);
+            }}
+            placeholder="0x..."
+          />
+
+        </label>
+
+
+        <button
+          className="primary"
+          onClick={verify}
+          disabled={loading}
+        >
+
+          <Search size={18} />
+
+          {loading
+            ? "Verifying..."
+            : "Verify Record"
+          }
+
+        </button>
+
+
+        {result && (
+
+          <div
+            className={
+              result.verified
+                ? "verify-result success"
+                : "verify-result error"
+            }
+          >
+
+            {result.verified
+              ? <CheckCircle2 />
+              : <X />
+            }
+
+
+            <div>
+
+              <strong>
+
+                {result.verified
+                  ? "Record Verified"
+                  : "Verification Failed"
+                }
+
+              </strong>
+
+
+              <span>
+
+                {result.message}
+
+              </span>
+
+
+              {result.verified &&
+                result.eventType && (
+
+                  <small>
+
+                    Event:
+                    {" "}
+                    {result.eventType}
+
+                  </small>
+
+                )
+              }
+
+            </div>
+
+          </div>
+
+        )}
+
+      </div>
+
+    </div>
+
+  );
+}
+
+
+export default App;
